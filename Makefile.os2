@@ -1,0 +1,304 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -I. -Iquackleio -Iquacker -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Iquacker -Iquackleio
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = alphabetparameters.obj bag.obj board.obj boardparameters.obj bogowinplayer.obj catchall.obj clock.obj computerplayer.obj computerplayercollection.obj cputopology.obj datamanager.obj endgame.obj endgameplayer.obj enumerator.obj evaluator.obj fixedstring.obj game.obj gameparameters.obj generator.obj lexiconparameters.obj move.obj player.obj playerlist.obj preendgame.obj rack.obj reporter.obj resolvent.obj sim.obj strategyparameters.obj dawgfactory.obj dict.obj dictfactory.obj dictimplementation.obj flexiblealphabet.obj froggetopt.obj gaddagfactory.obj gcgio.obj queenie.obj streamingreporter.obj util.obj bagdisplay.obj boarddisplay.obj boardsetup.obj boardsetupdialog.obj brb.obj configdialog.obj configpages.obj dashboard.obj geometry.obj graphicalboard.obj graphicalreporter.obj history.obj letterbox.obj letterboxsettings.obj lexicondialog.obj lister.obj main.obj movebox.obj newgame.obj noteeditor.obj oppothread.obj oppothreadprogressbar.obj quacker.obj quackersettings.obj rackdisplay.obj settings.obj simviewer.obj view.obj widgetfactory.obj moc_bagdisplay.obj moc_boarddisplay.obj moc_boardsetup.obj moc_boardsetupdialog.obj moc_brb.obj moc_configdialog.obj moc_dashboard.obj moc_graphicalboard.obj moc_history.obj moc_letterbox.obj moc_lexicondialog.obj moc_lister.obj moc_movebox.obj moc_newgame.obj moc_noteeditor.obj moc_oppothread.obj moc_oppothreadprogressbar.obj moc_quacker.obj moc_rackdisplay.obj moc_settings.obj moc_simviewer.obj moc_view.obj
+
+quackle.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	@true
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+alphabetparameters.obj: alphabetparameters.cpp 
+	g++ $(CXXFLAGS) -c -o $@ alphabetparameters.cpp
+
+bag.obj: bag.cpp 
+	g++ $(CXXFLAGS) -c -o $@ bag.cpp
+
+board.obj: board.cpp 
+	g++ $(CXXFLAGS) -c -o $@ board.cpp
+
+boardparameters.obj: boardparameters.cpp 
+	g++ $(CXXFLAGS) -c -o $@ boardparameters.cpp
+
+bogowinplayer.obj: bogowinplayer.cpp 
+	g++ $(CXXFLAGS) -c -o $@ bogowinplayer.cpp
+
+catchall.obj: catchall.cpp 
+	g++ $(CXXFLAGS) -c -o $@ catchall.cpp
+
+clock.obj: clock.cpp 
+	g++ $(CXXFLAGS) -c -o $@ clock.cpp
+
+computerplayer.obj: computerplayer.cpp 
+	g++ $(CXXFLAGS) -c -o $@ computerplayer.cpp
+
+computerplayercollection.obj: computerplayercollection.cpp 
+	g++ $(CXXFLAGS) -c -o $@ computerplayercollection.cpp
+
+cputopology.obj: cputopology.cpp 
+	g++ $(CXXFLAGS) -c -o $@ cputopology.cpp
+
+datamanager.obj: datamanager.cpp 
+	g++ $(CXXFLAGS) -c -o $@ datamanager.cpp
+
+endgame.obj: endgame.cpp 
+	g++ $(CXXFLAGS) -c -o $@ endgame.cpp
+
+endgameplayer.obj: endgameplayer.cpp 
+	g++ $(CXXFLAGS) -c -o $@ endgameplayer.cpp
+
+enumerator.obj: enumerator.cpp 
+	g++ $(CXXFLAGS) -c -o $@ enumerator.cpp
+
+evaluator.obj: evaluator.cpp 
+	g++ $(CXXFLAGS) -c -o $@ evaluator.cpp
+
+fixedstring.obj: fixedstring.cpp 
+	g++ $(CXXFLAGS) -c -o $@ fixedstring.cpp
+
+game.obj: game.cpp 
+	g++ $(CXXFLAGS) -c -o $@ game.cpp
+
+gameparameters.obj: gameparameters.cpp 
+	g++ $(CXXFLAGS) -c -o $@ gameparameters.cpp
+
+generator.obj: generator.cpp 
+	g++ $(CXXFLAGS) -c -o $@ generator.cpp
+
+lexiconparameters.obj: lexiconparameters.cpp 
+	g++ $(CXXFLAGS) -c -o $@ lexiconparameters.cpp
+
+move.obj: move.cpp 
+	g++ $(CXXFLAGS) -c -o $@ move.cpp
+
+player.obj: player.cpp 
+	g++ $(CXXFLAGS) -c -o $@ player.cpp
+
+playerlist.obj: playerlist.cpp 
+	g++ $(CXXFLAGS) -c -o $@ playerlist.cpp
+
+preendgame.obj: preendgame.cpp 
+	g++ $(CXXFLAGS) -c -o $@ preendgame.cpp
+
+rack.obj: rack.cpp 
+	g++ $(CXXFLAGS) -c -o $@ rack.cpp
+
+reporter.obj: reporter.cpp 
+	g++ $(CXXFLAGS) -c -o $@ reporter.cpp
+
+resolvent.obj: resolvent.cpp 
+	g++ $(CXXFLAGS) -c -o $@ resolvent.cpp
+
+sim.obj: sim.cpp 
+	g++ $(CXXFLAGS) -c -o $@ sim.cpp
+
+strategyparameters.obj: strategyparameters.cpp 
+	g++ $(CXXFLAGS) -c -o $@ strategyparameters.cpp
+
+dawgfactory.obj: quackleio/dawgfactory.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/dawgfactory.cpp
+
+dict.obj: quackleio/dict.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/dict.cpp
+
+dictfactory.obj: quackleio/dictfactory.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/dictfactory.cpp
+
+dictimplementation.obj: quackleio/dictimplementation.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/dictimplementation.cpp
+
+flexiblealphabet.obj: quackleio/flexiblealphabet.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/flexiblealphabet.cpp
+
+froggetopt.obj: quackleio/froggetopt.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/froggetopt.cpp
+
+gaddagfactory.obj: quackleio/gaddagfactory.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/gaddagfactory.cpp
+
+gcgio.obj: quackleio/gcgio.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/gcgio.cpp
+
+queenie.obj: quackleio/queenie.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/queenie.cpp
+
+streamingreporter.obj: quackleio/streamingreporter.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/streamingreporter.cpp
+
+util.obj: quackleio/util.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quackleio/util.cpp
+
+bagdisplay.obj: quacker/bagdisplay.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/bagdisplay.cpp
+
+boarddisplay.obj: quacker/boarddisplay.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/boarddisplay.cpp
+
+boardsetup.obj: quacker/boardsetup.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/boardsetup.cpp
+
+boardsetupdialog.obj: quacker/boardsetupdialog.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/boardsetupdialog.cpp
+
+brb.obj: quacker/brb.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/brb.cpp
+
+configdialog.obj: quacker/configdialog.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/configdialog.cpp
+
+configpages.obj: quacker/configpages.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/configpages.cpp
+
+dashboard.obj: quacker/dashboard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/dashboard.cpp
+
+geometry.obj: quacker/geometry.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/geometry.cpp
+
+graphicalboard.obj: quacker/graphicalboard.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/graphicalboard.cpp
+
+graphicalreporter.obj: quacker/graphicalreporter.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/graphicalreporter.cpp
+
+history.obj: quacker/history.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/history.cpp
+
+letterbox.obj: quacker/letterbox.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/letterbox.cpp
+
+letterboxsettings.obj: quacker/letterboxsettings.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/letterboxsettings.cpp
+
+lexicondialog.obj: quacker/lexicondialog.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/lexicondialog.cpp
+
+lister.obj: quacker/lister.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/lister.cpp
+
+main.obj: quacker/main.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/main.cpp
+
+movebox.obj: quacker/movebox.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/movebox.cpp
+
+newgame.obj: quacker/newgame.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/newgame.cpp
+
+noteeditor.obj: quacker/noteeditor.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/noteeditor.cpp
+
+oppothread.obj: quacker/oppothread.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/oppothread.cpp
+
+oppothreadprogressbar.obj: quacker/oppothreadprogressbar.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/oppothreadprogressbar.cpp
+
+quacker.obj: quacker/quacker.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/quacker.cpp
+
+quackersettings.obj: quacker/quackersettings.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/quackersettings.cpp
+
+rackdisplay.obj: quacker/rackdisplay.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/rackdisplay.cpp
+
+settings.obj: quacker/settings.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/settings.cpp
+
+simviewer.obj: quacker/simviewer.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/simviewer.cpp
+
+view.obj: quacker/view.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/view.cpp
+
+widgetfactory.obj: quacker/widgetfactory.cpp 
+	g++ $(CXXFLAGS) -c -o $@ quacker/widgetfactory.cpp
+
+moc_bagdisplay.cpp: quacker/bagdisplay.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_boarddisplay.cpp: quacker/boarddisplay.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_boardsetup.cpp: quacker/boardsetup.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_boardsetupdialog.cpp: quacker/boardsetupdialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_brb.cpp: quacker/brb.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_configdialog.cpp: quacker/configdialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_dashboard.cpp: quacker/dashboard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_graphicalboard.cpp: quacker/graphicalboard.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_history.cpp: quacker/history.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_letterbox.cpp: quacker/letterbox.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_lexicondialog.cpp: quacker/lexicondialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_lister.cpp: quacker/lister.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_movebox.cpp: quacker/movebox.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_newgame.cpp: quacker/newgame.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_noteeditor.cpp: quacker/noteeditor.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_oppothread.cpp: quacker/oppothread.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_oppothreadprogressbar.cpp: quacker/oppothreadprogressbar.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_quacker.cpp: quacker/quacker.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_rackdisplay.cpp: quacker/rackdisplay.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_settings.cpp: quacker/settings.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_simviewer.cpp: quacker/simviewer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_view.cpp: quacker/view.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+tools: makeminidawg.exe makegaddag.exe
+
+ENGINE = alphabetparameters.obj bag.obj board.obj boardparameters.obj bogowinplayer.obj catchall.obj clock.obj computerplayer.obj computerplayercollection.obj cputopology.obj datamanager.obj endgame.obj endgameplayer.obj enumerator.obj evaluator.obj fixedstring.obj game.obj gameparameters.obj generator.obj lexiconparameters.obj move.obj player.obj playerlist.obj preendgame.obj rack.obj reporter.obj resolvent.obj sim.obj strategyparameters.obj dawgfactory.obj dict.obj dictfactory.obj dictimplementation.obj flexiblealphabet.obj froggetopt.obj gaddagfactory.obj gcgio.obj queenie.obj streamingreporter.obj util.obj
+
+makeminidawg.exe: $(ENGINE) makeminidawg/makeminidawgmain.cpp
+	g++ $(CXXFLAGS) -Zomf -Zstack 0x8000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zno-fork -o $@ makeminidawg/makeminidawgmain.cpp $(ENGINE) $(LIBS)
+
+makegaddag.exe: $(ENGINE) makegaddag/makegaddag.cpp
+	g++ $(CXXFLAGS) -Zomf -Zstack 0x8000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zno-fork -o $@ makegaddag/makegaddag.cpp $(ENGINE) $(LIBS)

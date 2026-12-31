@@ -1,0 +1,17 @@
+*.obj
+*.exe
+*.log
+*.s
+*.res
+*.lnk
+*.map
+run_test.cmd
+run.log
+moc_*
+qrc_*
+*.moc
+os2/output.*
+os2/smaller.raw
+os2/gaddaginput.raw
+os2/*.log
+/dist/
